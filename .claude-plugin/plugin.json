@@ -1,0 +1,10 @@
+{
+  "name": "video-notes",
+  "version": "0.1.0",
+  "description": "Skill that turns a YouTube video into a Markdown note: title, summary, full transcript and conclusion, from captions or local faster-whisper transcription.",
+  "author": { "name": "lukeware-hub" },
+  "homepage": "https://github.com/lukeware-hub/video-notes",
+  "repository": "https://github.com/lukeware-hub/video-notes",
+  "license": "MIT",
+  "keywords": ["youtube", "transcript", "markdown", "notes", "summary", "whisper"]
+}

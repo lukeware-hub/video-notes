@@ -1,0 +1,8 @@
+{
+  "name": "video-notes",
+  "owner": { "name": "lukeware-hub" },
+  "metadata": {
+    "description": "video-notes: turn a YouTube video into a Markdown note with summary, full transcript and conclusion."
+  },
+  "plugins": [{ "name": "video-notes", "source": "./" }]
+}
