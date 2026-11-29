@@ -2,3 +2,7 @@ yt-dlp
 youtube-transcript-api>=1.0
 # Optional: only for videos without captions (also needs ffmpeg on PATH)
 # faster-whisper
+# Optional: PDF files made locally
+# reportlab
+# Optional: Word (.docx) files
+# python-docx
