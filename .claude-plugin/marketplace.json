@@ -2,7 +2,7 @@
   "name": "video-notes",
   "owner": { "name": "lukeware-hub" },
   "metadata": {
-    "description": "video-notes: turn a YouTube video into a Markdown note with summary, full transcript and conclusion."
+    "description": "video-notes: turn a YouTube video into a note (Markdown, PDF, Word or Claude Doc) with summary, full transcript, conclusion and reference link."
   },
   "plugins": [{ "name": "video-notes", "source": "./" }]
 }
