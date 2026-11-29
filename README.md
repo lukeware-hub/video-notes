@@ -204,6 +204,23 @@ Ask Claude Code in your own words, for example:
 - "make English notes of this talk: https://www.youtube.com/watch?v=..."
 - `/video-notes:video-notes https://www.youtube.com/watch?v=...` (calls the skill by name)
 
+### The slash command template
+
+When you type `/video-notes:video-notes`, Claude Code shows what comes after it:
+
+```
+/video-notes:video-notes <link do YouTube> [formatos: md pdf word doc] [pasta] [idioma: pt|en]
+```
+
+Only the link is required; the rest can come in any order, and is easy to dictate:
+
+```
+/video-notes:video-notes https://youtu.be/abc pdf word pasta notas
+/video-notes:video-notes https://youtu.be/abc markdown inglês
+```
+
+Formats you name are pre-selected in the format question, which is always asked. Folder and language are used directly.
+
 Links from `watch?v=`, `youtu.be`, `shorts`, `live` and `embed` all work. Claude always asks which formats you want before it starts.
 
 ### Run the script without Claude

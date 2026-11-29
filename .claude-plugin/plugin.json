@@ -1,6 +1,6 @@
 {
   "name": "video-notes",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Skill that turns a YouTube video into a note (title, metadata, chapters, summary, full transcript, conclusion and a reference link) as Markdown, PDF, Word or a Claude Doc, from captions or local faster-whisper transcription.",
   "author": { "name": "lukeware-hub" },
   "homepage": "https://github.com/lukeware-hub/video-notes",

@@ -1,6 +1,7 @@
 ---
 name: video-notes
 description: Turn a YouTube video into a note with title, channel, date, duration, chapters, summary, full transcript and conclusion, as Markdown (.md), PDF, Word (.docx) and/or a Claude Doc. Uses the video's captions (manual first), or transcribes the audio locally with faster-whisper when there are none. Use when the user gives a YouTube link and asks for a transcript, notes, a summary, a PDF, a Word file, a doc or a Markdown file of the video ("transforma esse vídeo em markdown", "transforma esse vídeo em PDF", "transcreve esse vídeo", "resume esse vídeo do YouTube", "cria um doc desse vídeo"), even without naming this skill.
+argument-hint: "<link do YouTube> [formatos: md pdf word doc] [pasta] [idioma: pt|en]"
 ---
 
 # video-notes
@@ -13,15 +14,36 @@ The scripts are in `scripts/`, in this skill's base directory. Always call them 
 - `render_note.py` turns a finished note into PDF or Word locally.
 - `save_export.py` saves a file exported from Claude Docs.
 
+## Arguments
+
+When called as `/video-notes:video-notes`, the text after the command follows this template (all parts after the link are optional, in any order):
+
+```
+<YouTube link> [formats: md pdf word doc] [folder] [language: pt|en]
+```
+
+Arguments given: `$ARGUMENTS`
+
+The arguments are often dictated by voice, so read them loosely:
+
+- **Link**: the first YouTube link or 11-character video id. Dictation may add spaces or drop `https://` ("youtu.be barra abc"); rebuild it, and if you cannot, ask for the link.
+- **Formats**: `md`, `markdown`, `texto` → Markdown; `pdf` → PDF; `word`, `docx`, `doc x` → Word; `doc`, `docs`, `claude doc`, `documento` → Claude Doc. Accept them with or without "ponto"/"dot" and in any case.
+- **Folder**: the word after `pasta`, `folder`, `em`, `salva em`, or any path (`notas/`, `docs/talks`).
+- **Language**: `pt`, `português`, `portuguese` → `--lang pt`; `en`, `inglês`, `english` → `--lang en`.
+- A word that fits none of these: ignore it, and mention it in one line of the report.
+- No arguments: use what the user wrote in the conversation, and ask for the link if there is none.
+
+Formats named here still go through step 1 (they are pre-selected as recommended); folder and language named here are used directly.
+
 ## Steps
 
-1. **Ask the formats. Always**, even when the request names one. Use AskUserQuestion, `multiSelect: true`, in the user's language:
+1. **Ask the formats. Always**, even when the request or the arguments name one. Use AskUserQuestion, `multiSelect: true`, in the user's language:
    - `Markdown (.md)` — a text file.
    - `PDF` — a file to read, print or send.
    - `Word (.docx)` — a file to edit in Word or Google Docs.
    - `Claude Doc` — a living doc on claude.ai to edit, comment on and share (only when the Claude Docs tools exist in this session; otherwise leave it out and say why in one line).
 
-   When the request already names a format, list it first with "(Recomendado)" / "(Recommended)". Wait for the answer.
+   When the request or the arguments already name formats, list them first, each with "(Recomendado)" / "(Recommended)". Wait for the answer.
 
 2. **Check the dependencies** (do not guess):
 
@@ -31,7 +53,7 @@ The scripts are in `scripts/`, in this skill's base directory. Always call them 
 
    Use `python3` where `python` does not exist. If it fails, tell the user and offer to run `pip install -U yt-dlp youtube-transcript-api`. Do not install without asking. For PDF without Claude Docs also check `import reportlab`; for Word check `import docx` (package `python-docx`). Same rule: offer, do not install without asking.
 
-3. **Pick the output folder.** Use, in this order: the folder or file the user named; the output folder set by the project's instructions (`CLAUDE.md`); otherwise the default `video-notes/` in the current directory. Do not ask when one of these applies. All files of one video go in the same folder with the same base name.
+3. **Pick the output folder.** Use, in this order: the folder or file the user named (in the request or the arguments); the output folder set by the project's instructions (`CLAUDE.md`); otherwise the default `video-notes/` in the current directory. Do not ask when one of these applies. All files of one video go in the same folder with the same base name.
 
 4. **Run the script:**
 
