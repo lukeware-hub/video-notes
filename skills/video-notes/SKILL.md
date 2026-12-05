@@ -16,7 +16,7 @@ The scripts are in `scripts/`, in this skill's base directory. Always call them 
 
 ## Arguments
 
-When called as `/video-notes:video-notes`, the text after the command follows this template (all parts after the link are optional, in any order):
+When called as `/skill-video-notes:video-notes`, the text after the command follows this template (all parts after the link are optional, in any order):
 
 ```
 <YouTube link> [formats: md pdf word doc] [folder] [language: pt|en]

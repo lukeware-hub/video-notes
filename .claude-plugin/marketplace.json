@@ -1,8 +1,16 @@
 {
-  "name": "video-notes",
-  "owner": { "name": "lukeware-hub" },
-  "metadata": {
-    "description": "video-notes: turn a YouTube video into a note (Markdown, PDF, Word or Claude Doc) with summary, full transcript, conclusion and reference link."
+  "name": "skill-video-notes",
+  "owner": {
+    "name": "lukeware-hub"
   },
-  "plugins": [{ "name": "video-notes", "source": "./" }]
+  "metadata": {
+    "description": "skill-video-notes: turn a YouTube video into a note (Markdown, PDF, Word or Claude Doc) with summary, full transcript, conclusion and reference link."
+  },
+  "plugins": [
+    {
+      "name": "skill-video-notes",
+      "source": "./",
+      "version": "0.3.0"
+    }
+  ]
 }
